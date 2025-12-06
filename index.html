@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erick Morales | Web Design for Small Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #060810;
+      --bg-alt: #0b0e1a;
+      --accent: #f5a623;
+      --accent-soft: rgba(245, 166, 35, 0.09);
+      --text: #f8fafc;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2937;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.95),
+        rgba(2, 6, 23, 0.8),
+        rgba(2, 6, 23, 0)
+      );
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #f97316, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 0 24px rgba(248, 250, 252, 0.3);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .logo-title {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+    }
+
+    .logo-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fbbf24, #f97316, #facc15);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      transition: all 0.18s ease-out;
+    }
+
+    .nav-cta:hover {
+      background: #f97316;
+      border-color: #f59e0b;
+      color: #111827;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(248, 171, 35, 0.5);
+    }
+
+    .nav-cta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    /* HERO */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2.5rem;
+      padding-bottom: 2.25rem;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.2rem 0.8rem 0.2rem 0.25rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.75rem;
+      color: var(--muted);
+      width: fit-content;
+    }
+
+    .eyebrow-pill {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316, #facc15);
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .eyebrow span::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #15803d);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #f97316, #fbbf24, #facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    .hero-subtitle strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.8rem 1.35rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.18s ease-out;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #f97316, #fbbf24, #f97316);
+      color: #111827;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 25px 60px rgba(250, 204, 21, 0.65);
+      filter: brightness(1.03);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: var(--muted);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: #f97316;
+      color: #f9fafb;
+      background: rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .meta-item {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* HERO RIGHT CARD */
+
+    .hero-right {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .showcase-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      padding: 1.2rem 1.2rem 1rem;
+      box-shadow: var(--shadow-soft);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      gap: 0.75rem;
+    }
+
+    .showcase-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .showcase-title h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .showcase-title p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      padding: 0.25rem 0.9rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #16a34a);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.9);
+    }
+
+    .screen {
+      border-radius: 18px;
+      background: #020617;
+      border: 1px solid #111827;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 0.9rem;
+    }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.85rem;
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border-bottom: 1px solid #111827;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+
+    .dot.red {
+      background: #f97373;
+    }
+
+    .dot.yellow {
+      background: #facc15;
+    }
+
+    .dot.green {
+      background: #22c55e;
+    }
+
+    .url-bar {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    .screen-body {
+      padding: 1.2rem 1rem 1rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .screen-hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .screen-hero-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 14rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .screen-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .screen-preview {
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      background: linear-gradient(160deg, #111827, #020617);
+      padding: 0.75rem;
+      display: grid;
+      grid-template-rows: 1.8fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .preview-top {
+      border-radius: 12px;
+      border: 1px solid #1f2937;
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.12), #020617);
+    }
+
+    .preview-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .preview-block {
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      background: radial-gradient(circle at top, rgba(248, 250, 252, 0.06), #020617);
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .showcase-footer strong {
+      color: #e5e7eb;
+    }
+
+    .showcase-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .mini-link {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      font-size: 0.7rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: all 0.16s ease-out;
+    }
+
+    .mini-link:hover {
+      border-color: #f97316;
+      color: #f9fafb;
+      transform: translateY(-1px);
+    }
+
+    /* SECTIONS */
+
+    main {
+      flex: 1;
+    }
+
+    section {
+      margin-top: 2.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 28rem;
+    }
+
+    .pill-note {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #d1d5db;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .about-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .about-text p + p {
+      margin-top: 0.7rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .badge {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .badge-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .badge-value {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      box-shadow: var(--shadow-subtle);
+      padding: 1.1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .project-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+    }
+
+    .project-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .project-title-row h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      flex-wrap: wrap;
+    }
+
+    .project-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .dot-mini {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #f97316;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .project-link {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #d1d5db;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      transition: all 0.15s ease-out;
+    }
+
+    .project-link:hover {
+      border-color: #f97316;
+      color: #fefce8;
+      transform: translateY(-1px);
+    }
+
+    /* SERVICES */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: flex-start;
+    }
+
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid #1f2937;
+      text-align: left;
+    }
+
+    .pricing-table th {
+      color: #9ca3af;
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+
+    .pricing-table td.price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .pricing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pricing-table tr:hover td {
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .services-note {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 0.45rem;
+    }
+
+    .process-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .step-num {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .step-body strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top left, #111827, #020617);
+      padding: 1.4rem 1.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    label {
+      color: #d1d5db;
+    }
+
+    input,
+    textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background: rgba(15, 23, 42, 0.98);
+      padding: 0.55rem 0.75rem;
+      color: #f9fafb;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.16s ease-out, box-shadow 0.16s ease-out,
+        background 0.16s ease-out;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.6);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    .contact-side {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-side strong {
+      color: #e5e7eb;
+    }
+
+    .contact-highlight {
+      border-radius: 14px;
+      border: 1px dashed rgba(75, 85, 99, 0.9);
+      padding: 0.8rem 0.9rem;
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 0.8rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .contact-list a {
+      color: #e5e7eb;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 1.3rem 0 0.9rem;
+      margin-top: 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.76rem;
+      color: #6b7280;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner span strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #9ca3af;
+    }
+
+    .footer-links a:hover {
+      color: #f97316;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .about-grid,
+      .services-grid,
+      .contact-card,
+      .screen-body,
+      .portfolio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .wrapper {
+        padding-inline: 1rem;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .contact-card {
+        padding: 1.1rem 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .showcase-card {
+        padding: 1rem 0.9rem 0.9rem;
+      }
+
+      .screen-body {
+        padding: 0.9rem 0.8rem 0.85rem;
+      }
+
+      .portfolio-grid {
+        gap: 1rem;
+      }
+
+      .about-highlights {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">E</div>
+          <div class="logo-text">
+            <div class="logo-title">Erick&nbsp;Morales</div>
+            <div class="logo-subtitle">Web Design · Central NJ</div>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <button
+            class="nav-cta"
+            onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})"
+          >
+            <span class="nav-cta-dot"></span>
+            Free website review
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="wrapper">
+        <!-- HERO -->
+        <section class="hero" id="top">
+          <div class="hero-left">
+            <div class="eyebrow">
+              <span class="eyebrow-pill">Websites for small businesses</span>
+              <span>Based in Central New Jersey</span>
+            </div>
+            <h1 class="hero-title">
+              Clean, modern websites that make your
+              <span>business look premium.</span>
+            </h1>
+            <p class="hero-subtitle">
+              I help restaurants, barbershops, salons, and local businesses in
+              New Jersey get websites that are
+              <strong>fast, mobile-friendly, and easy to update</strong>—without
+              complicated tech or huge agency pricing.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="#contact"
+                class="btn btn-primary"
+              >
+                Get a free homepage preview →
+              </a>
+              <a href="#work" class="btn btn-ghost">See recent work</a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-item">
+                <span class="meta-label">Typical timeline</span>
+                <span class="meta-value">7–10 days for a full site</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Ideal clients</span>
+                <span class="meta-value">Restaurants · Barbers · Salons · Local shops</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="showcase-card">
+              <div class="showcase-header">
+                <div class="showcase-title">
+                  <h2>Featured project</h2>
+                  <p>Restaurant · La Tavola (concept)</p>
+                </div>
+                <div class="status-pill">
+                  <span class="status-dot"></span>
+                  Available for 1 new project
+                </div>
+              </div>
+
+              <div class="screen">
+                <div class="screen-header">
+                  <div class="dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <div class="url-bar">www.latavola-italian.com</div>
+                </div>
+                <div class="screen-body">
+                  <div>
+                    <div class="screen-hero-title">La Tavola · Fine Italian Dining</div>
+                    <p class="screen-hero-sub">
+                      A 4-page website designed to feel like a modern Italian
+                      dining room—warm, simple, and easy to book a table.
+                    </p>
+                    <div class="screen-tags">
+                      <span class="tag">4 Pages</span>
+                      <span class="tag">Menu + Gallery</span>
+                      <span class="tag">Mobile-first</span>
+                    </div>
+                  </div>
+                  <div class="screen-preview">
+                    <div class="preview-top"></div>
+                    <div class="preview-bottom">
+                      <div class="preview-block"></div>
+                      <div class="preview-block"></div>
+                      <div class="preview-block"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-footer">
+                <span>
+                  Built with a focus on
+                  <strong>clear information, fast loading, and easy reservations.</strong>
+                </span>
+                <div class="showcase-links">
+                  <a href="#work" class="mini-link">View details</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+          <div class="section-header">
+            <div class="section-title-block">
+              <span class="section-kicker">About</span>
+              <h2 class="section-title">A designer who speaks “small business.”</h2>
+            </div>
+            <div class="pill-note">No templates. Every site is custom to your brand.</div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                My name is <strong>Erick Morales</strong>. I’m based in Central New
+                Jersey and I build websites for local businesses that need a
+                professional online presence without getting lost in tech or
+                overpriced agencies.
+              </p>
+              <p>
+                My focus is simple:
+                <strong>make it easy for people to find you, trust you, and contact you.</strong>
+                That means clear design, simple navigation, fast loading pages,
+                and a site that looks great on phones.
+              </p>
+              <p>
+                If your business lives on Instagram, Google Maps, or word-of-mouth
+                but your website is outdated (or doesn’t exist yet), that’s
+                where I come in.
+              </p>
+            </div>
+
+            <div class="about-highlights">
+              <div class="badge">
+                <span class="badge-label">Who I work with</span>
+                <span class="badge-value">Restaurants · barbers · salons · local shops</span>
+              </div>
+              <div class="badge">
+                <span class="badge-label">What you get</span>
+                <span class="badge-value">Custom design, mobile-first, easy to update</span>
+              </div>
+              <div class="badge">
+                <span class="badge-label">Typical investment</span>
+                <span class="badge-value">$300 – $700 for a complete website</span>
+              </div>
+              <div class="badge">
+                <span class="badge-label">Turnaround</span>
+                <span class="badge-value">Live in as little as 7–10 days</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORK / PORTFOLIO -->
+        <section id="work">
+          <div class="section-header">
+            <div class="section-title-block">
+              <span class="section-kicker">Work</span>
+              <h2 class="section-title">Recent & sample projects.</h2>
+            </div>
+            <p class="section-desc">
+              A glimpse of how I approach layout, content, and structure for
+              different types of local businesses. Every project is designed
+              around what your customers actually need to see first.
+            </p>
+          </div>
+
+          <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+              <div class="project-pill">Restaurant · Concept build</div>
+              <div class="project-title-row">
+                <h3>La Tavola – Fine Italian Dining</h3>
+                <span class="project-tag">4-page website</span>
+              </div>
+              <p>
+                A full restaurant website including Home, Menu, Gallery, and
+                Reservations pages. The goal: make it easy for guests to see the
+                food, feel the atmosphere, and book a table in under 30 seconds.
+              </p>
+              <div class="project-meta">
+                <span><span class="dot-mini"></span> Menu & pricing layout</span>
+                <span><span class="dot-mini"></span> Mobile-first design</span>
+                <span><span class="dot-mini"></span> Simple reservation flow</span>
+              </div>
+              <div class="project-links">
+                <!-- Replace this with your actual live link when ready -->
+                <a href="#" class="project-link">View live demo</a>
+                <a href="#" class="project-link">See full menu page</a>
+              </div>
+            </article>
+
+            <!-- Project 2 placeholder -->
+            <article class="project-card">
+              <div class="project-pill">Barbershop · Available</div>
+              <div class="project-title-row">
+                <h3>Local Barbershop – Single Page Design</h3>
+                <span class="project-tag">Coming soon</span>
+              </div>
+              <p>
+                Clean one-page layout for a neighborhood barbershop: services,
+                prices, photo gallery, and a simple “Call to book” button pinned
+                at the bottom for mobile users.
+              </p>
+              <div class="project-meta">
+                <span><span class="dot-mini"></span> Service list & pricing</span>
+                <span><span class="dot-mini"></span> Instagram integration</span>
+                <span><span class="dot-mini"></span> Click-to-call button</span>
+              </div>
+              <div class="project-links">
+                <a href="#contact" class="project-link">Use this layout for your shop</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services">
+          <div class="section-header">
+            <div class="section-title-block">
+              <span class="section-kicker">Services & pricing</span>
+              <h2 class="section-title">Simple packages. No surprise fees.</h2>
+            </div>
+            <p class="section-desc">
+              I keep things straightforward: a clear project scope, a clear
+              price, and a clear launch date. Every site includes basic SEO
+              setup, mobile optimization, and a quick walkthrough on how to make
+              simple updates.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <div>
+              <table class="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Service</th>
+                    <th>What’s included</th>
+                    <th class="price">Investment</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Full website build</td>
+                    <td>3–4 pages (Home, Services/Menu, Gallery, Contact)</td>
+                    <td class="price">$300 – $500</td>
+                  </tr>
+                  <tr>
+                    <td>Website redesign</td>
+                    <td>Update an outdated site with a modern look</td>
+                    <td class="price">$250 – $450</td>
+                  </tr>
+                  <tr>
+                    <td>Extra page</td>
+                    <td>Additional pages (FAQ, About, Specials, etc.)</td>
+                    <td class="price">$50 / page</td>
+                  </tr>
+                  <tr>
+                    <td>Monthly updates</td>
+                    <td>Menu changes, photos, hours, announcements</td>
+                    <td class="price">$30 / month</td>
+                  </tr>
+                  <tr>
+                    <td>Rush launch</td>
+                    <td>Priority scheduling & 5-day turnaround</td>
+                    <td class="price">+ $150</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="services-note">
+                For most local businesses, a full website falls between
+                <strong>$300 and $500</strong>. We’ll agree on a price up front before any work
+                starts.
+              </p>
+            </div>
+
+            <div>
+              <ul class="process-list">
+                <li class="process-step">
+                  <div class="step-num">1</div>
+                  <div class="step-body">
+                    <strong>Quick call (15 minutes).</strong> We talk about your business,
+                    what you offer, and what people should see first when they
+                    land on your site.
+                  </div>
+                </li>
+                <li class="process-step">
+                  <div class="step-num">2</div>
+                  <div class="step-body">
+                    <strong>Homepage preview.</strong> I design a homepage concept so you
+                    can see the look and feel. If you like it, we move forward.
+                  </div>
+                </li>
+                <li class="process-step">
+                  <div class="step-num">3</div>
+                  <div class="step-body">
+                    <strong>Full build & launch.</strong> I build the rest of the pages,
+                    connect your domain, and walk you through how to make simple
+                    edits or send me updates.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+          <div class="section-header">
+            <div class="section-title-block">
+              <span class="section-kicker">Contact</span>
+              <h2 class="section-title">Tell me a bit about your business.</h2>
+            </div>
+            <p class="section-desc">
+              Fill out the form below and I’ll reply within 24 hours with ideas
+              and a rough quote. No pressure, no hard sell—just a clear plan for
+              what your website could look like.
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <form
+              action="mailto:youremail@example.com"
+              method="post"
+              enctype="text/plain"
+            >
+              <div class="field-group">
+                <label for="name">Name</label>
+                <input id="name" name="Name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field-group">
+                <label for="business">Business name</label>
+                <input
+                  id="business"
+                  name="Business"
+                  type="text"
+                  placeholder="Example: La Tavola Italian Restaurant"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="type">Type of business</label>
+                <input
+                  id="type"
+                  name="Type of business"
+                  type="text"
+                  placeholder="Restaurant, barbershop, salon, etc."
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="website">Current website (if you have one)</label>
+                <input
+                  id="website"
+                  name="Current website"
+                  type="url"
+                  placeholder="https://yourbusiness.com"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="message">What do you need help with?</label>
+                <textarea
+                  id="message"
+                  name="Message"
+                  placeholder="Tell me what you’re looking for: new website, redesign, updates, etc."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Send inquiry</button>
+            </form>
+
+            <div class="contact-side">
+              <p>
+                <strong>Prefer to talk first?</strong> Reach out directly and we can go over
+                everything in a quick call or voice note.
+              </p>
+              <div class="contact-highlight">
+                <ul class="contact-list">
+                  <li>
+                    Email:
+                    <a href="mailto:youremail@example.com">youremail@example.com</a>
+                  </li>
+                  <li>
+                    Instagram:
+                    <a href="#">@yourhandle</a>
+                  </li>
+                  <li>Based in Central New Jersey · Available for remote work</li>
+                </ul>
+              </div>
+              <p>
+                Typical projects require a 50% deposit to start and 50% once
+                your site is live and you’re happy with it.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <div class="footer-inner">
+          <span>© <strong>Erick Morales</strong> · Web Design for Local Businesses</span>
+          <div class="footer-links">
+            <a href="#top">Back to top</a>
+            <a href="#services">Pricing</a>
+            <a href="#contact">Book a call</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
